@@ -1,0 +1,49 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { Branches } from "@/components/Branches";
+import { CartDrawer } from "@/components/CartDrawer";
+import { ContactBand } from "@/components/ContactBand";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { MenuSection } from "@/components/MenuSection";
+import { Navbar } from "@/components/Navbar";
+import { Popular } from "@/components/Popular";
+import { Quality } from "@/components/Quality";
+import { Ribbon } from "@/components/Ribbon";
+import { Providers, useCart } from "@/lib/state";
+
+const CupLayer = dynamic(() => import("@/components/CupLayer"), { ssr: false });
+
+export function Site() {
+  return (
+    <Providers>
+      <Navbar />
+      <main>
+        <div id="journey" className="relative">
+          <Hero />
+          <MenuSection />
+          <Quality />
+        </div>
+        <Popular />
+        <Branches />
+        <Ribbon />
+        <ContactBand />
+        <Footer />
+      </main>
+      <CupLayer />
+      <CartDrawer />
+      <Toast />
+    </Providers>
+  );
+}
+
+function Toast() {
+  const { toast } = useCart();
+  if (!toast) return null;
+  return (
+    <div className="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-white px-5 py-3 font-ui text-sm font-semibold text-ink shadow-2xl">
+      {toast}
+    </div>
+  );
+}
