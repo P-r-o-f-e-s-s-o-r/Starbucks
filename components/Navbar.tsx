@@ -35,7 +35,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 bg-ink">
-      <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between gap-3 px-4 md:px-6">
+      <div className="mx-auto flex h-[74px] max-w-[1180px] items-center justify-between gap-3 px-4 md:px-6 lg:px-8">
         <a href="#top" className="shrink-0 rounded-full" aria-label="Starbucks home">
           <Image src="/siren.png" alt="Starbucks" width={56} height={56} priority className="h-12 w-12 md:h-14 md:w-14" />
         </a>
@@ -48,7 +48,7 @@ export function Navbar() {
                 key={link.id}
                 href={link.href}
                 aria-current={current ? "page" : undefined}
-                className={`rounded-full px-5 py-2 font-ui text-sm font-semibold tracking-wide transition lg:px-6 ${
+                className={`rounded-full px-5 py-2 font-ui text-[13px] font-semibold tracking-wide transition lg:px-6 ${
                   current ? "bg-sb text-white" : "text-ink hover:bg-mist"
                 }`}
               >
@@ -97,7 +97,7 @@ export function Navbar() {
           <button
             type="button"
             className="relative grid h-11 w-11 place-items-center rounded-full bg-sb text-white"
-            aria-label={`Open cart, ${count} items`}
+            aria-label={`Open cart, ${count} ${count === 1 ? "item" : "items"}`}
             onClick={() => setOpen(true)}
           >
             <CartIcon />

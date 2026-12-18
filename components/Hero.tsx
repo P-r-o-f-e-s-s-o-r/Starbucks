@@ -1,85 +1,117 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import { IcedCup } from "@/components/IcedCup";
 import { HERO_DRINKS, inr } from "@/lib/data";
-import { useCart, useFlavor } from "@/lib/state";
-import { ProductVisual } from "@/components/visuals";
+import { useCart } from "@/lib/state";
 
 export function Hero() {
   const [index, setIndex] = useState(0);
   const drink = HERO_DRINKS[index];
-  const { setFlavor } = useFlavor();
   const { add } = useCart();
 
-  function choose(next: number) {
-    setIndex(next);
-    setFlavor(HERO_DRINKS[next].flavor);
-  }
-
   return (
-    <section id="top" className="relative mx-auto grid max-w-[1240px] items-center gap-6 px-4 pb-6 pt-2 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4 lg:pt-4">
-      <div>
-        <p className="font-ui text-[11px] font-semibold tracking-[0.22em] text-white/80 md:text-xs">WHERE EVERY CUP TELLS A STORY.</p>
-        <h1 className="mt-2 font-display text-[clamp(46px,6.4vw,88px)] font-extrabold leading-[0.88] tracking-tight text-white">
-          WHAT’S <span className="text-sb">YOURS?</span>
-        </h1>
-        <div key={drink.id} className="rise">
-          <p className="mt-6 font-ui text-sm font-extrabold tracking-[0.14em] md:text-[15px]">{drink.kicker}</p>
-          <p className="mt-3 max-w-md text-sm font-light leading-relaxed text-white/78 md:text-[15px]">{drink.description}</p>
-          <div className="mt-6">
-            <p className="font-ui text-xs font-bold tracking-[0.2em] text-gold">BEST RATING</p>
-            <p className="font-display text-4xl font-extrabold md:text-5xl">{inr(drink.price)}</p>
+    <section id="top" className="relative mx-auto max-w-[1180px] px-4 pb-6 pt-2 sm:px-6 lg:px-8 lg:pb-2 lg:pt-3">
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-2">
+        <div className="relative z-10">
+          <p className="font-ui text-[11px] font-medium tracking-[0.26em] text-white/75 sm:text-xs">WHERE EVERY CUP TELLS A STORY.</p>
+          <h1 className="mt-3 whitespace-nowrap font-display text-[clamp(32px,4.15vw,58px)] font-extrabold leading-none tracking-[-0.03em] text-white">
+            WHAT’S <span className="text-sb-bright">YOURS?</span>
+          </h1>
+
+          <div key={drink.id} className="rise">
+            <p className="mt-6 font-ui text-[13px] font-extrabold tracking-[0.14em] sm:text-sm">{drink.kicker}</p>
+            <p className="mt-3 max-w-[440px] text-[14px] font-light leading-relaxed text-white/80 sm:text-[15px]">{drink.description}</p>
+            <div className="mt-6 flex items-baseline gap-4">
+              <span className="font-ui text-[11px] font-semibold tracking-[0.22em] text-gold">BEST RATING</span>
+              <span className="font-display text-[40px] font-extrabold leading-none text-sb-bright sm:text-[46px]">{inr(drink.price)}</span>
+            </div>
+            <button
+              type="button"
+              className="mt-6 rounded-full bg-white px-8 py-3 font-ui text-[13px] font-bold tracking-[0.16em] text-ink shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5"
+              onClick={() => add({ name: drink.name, price: drink.price, detail: "Tall" })}
+            >
+              ADD TO CART
+            </button>
           </div>
-          <button
-            type="button"
-            className="mt-6 rounded-full bg-white px-8 py-3 font-ui text-sm font-extrabold tracking-[0.16em] text-ink shadow-[0_10px_30px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5"
-            onClick={() => add({ name: drink.name, price: drink.price, detail: "Tall" })}
-          >
-            ADD TO CART
-          </button>
+
+          <div className="mt-8 flex items-end">
+            <button
+              type="button"
+              className="relative z-10 grid h-[84px] w-[84px] place-items-center rounded-full bg-white shadow-[0_10px_24px_rgba(0,0,0,0.22)]"
+              aria-label={`Selected ${drink.name}`}
+              onClick={() => setIndex(index)}
+            >
+              <IcedCup className="h-16 w-16" />
+            </button>
+            <div className="-ml-5 flex h-[62px] items-center gap-3 rounded-full bg-sb pr-4 pl-8">
+              {HERO_DRINKS.map((item, itemIndex) =>
+                itemIndex === index ? null : (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="grid h-12 w-12 place-items-center"
+                    aria-label={`Show ${item.name}`}
+                    onClick={() => setIndex(itemIndex)}
+                  >
+                    <IcedCup className="h-12 w-12" />
+                  </button>
+                ),
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="mt-8 flex items-center">
-          <button
-            type="button"
-            className="relative z-10 grid h-[76px] w-[76px] place-items-center rounded-full bg-white shadow-xl"
-            aria-label={`Selected ${drink.name}`}
-            onClick={() => choose(index)}
+        <div className="relative h-[420px] sm:h-[500px] lg:h-[560px]">
+          <div className="absolute inset-y-0 right-0 left-[8%] rounded-[42px] bg-sb shadow-[0_24px_50px_rgba(0,0,0,0.22)] sm:left-[12%] lg:left-[16%]" />
+
+          <div
+            id="cup-anchor-hero"
+            className="absolute top-[48%] left-1/2 h-[330px] w-[210px] -translate-x-1/2 -translate-y-1/2 sm:h-[420px] sm:w-[266px] lg:left-[2%] lg:h-[500px] lg:w-[318px] lg:translate-x-0"
           >
-            <ProductVisual visual="cup" flavor={drink.flavor} className="h-14 w-14 object-contain" />
-          </button>
-          <div className="-ml-6 flex h-16 items-center gap-3 rounded-full bg-sb pl-10 pr-4">
-            {HERO_DRINKS.map((item, itemIndex) =>
-              itemIndex === index ? null : (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="grid h-12 w-12 place-items-center rounded-full opacity-80 transition hover:opacity-100"
-                  aria-label={`Show ${item.name}`}
-                  onClick={() => choose(itemIndex)}
-                >
-                  <ProductVisual visual="cup" flavor={item.flavor} className="h-11 w-11 object-contain" />
-                </button>
-              ),
-            )}
+            <div className="hero-fallback h-full w-full">
+              <IcedCup priority className="h-full w-full drop-shadow-[0_22px_28px_rgba(0,0,0,0.35)]" />
+            </div>
+          </div>
+
+          <Image
+            src="/beans.png"
+            alt=""
+            width={120}
+            height={90}
+            className="bean-float pointer-events-none absolute top-[14%] left-[6%] w-9 opacity-80 blur-[0.4px] lg:left-[0%]"
+            style={{ ["--r" as string]: "-18deg" }}
+          />
+          <Image
+            src="/beans.png"
+            alt=""
+            width={120}
+            height={90}
+            className="bean-float pointer-events-none absolute top-[8%] right-[16%] w-8 opacity-70 blur-[1.5px]"
+            style={{ ["--r" as string]: "24deg", animationDelay: "-2.4s" }}
+          />
+          <Image
+            src="/beans.png"
+            alt=""
+            width={120}
+            height={90}
+            className="bean-float pointer-events-none absolute right-[6%] bottom-[16%] w-7 opacity-60 blur-[2px]"
+            style={{ ["--r" as string]: "12deg", animationDelay: "-4s" }}
+          />
+
+          <div className="pointer-events-none absolute inset-y-8 right-2 z-30 hidden items-center gap-1 sm:flex lg:right-3">
+            <span className="vtext font-display text-[clamp(28px,3.4vw,46px)] font-extrabold leading-none tracking-[0.12em] text-white">
+              FRAPPUCCINO
+            </span>
+            <span
+              className="vtext font-display text-[clamp(28px,3.4vw,46px)] font-semibold leading-none tracking-[0.12em] text-transparent"
+              style={{ WebkitTextStroke: "1.15px rgba(255,255,255,0.95)" }}
+            >
+              FRAPPUCCINO
+            </span>
           </div>
         </div>
-      </div>
-
-      <div className="relative min-h-[420px] overflow-hidden rounded-[36px] bg-sb shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:min-h-[480px] lg:min-h-[540px]">
-        <div id="cup-anchor-hero" className="absolute left-[4%] top-[6%] h-[80%] w-[64%]" />
-        <div className="pointer-events-none absolute inset-y-6 right-3 hidden items-center gap-1 md:flex sm:right-5 sm:gap-2">
-          <span className="vtext font-display text-[clamp(22px,3.5vh,46px)] font-extrabold leading-none tracking-[0.14em] text-white">FRAPPUCCINO</span>
-          <span
-            className="vtext font-display text-[clamp(22px,3.5vh,46px)] font-extrabold leading-none tracking-[0.14em] text-transparent"
-            style={{ WebkitTextStroke: "1.25px rgba(255,255,255,0.92)" }}
-          >
-            FRAPPUCCINO
-          </span>
-        </div>
-        <span className="bean right-[18%] top-[10%] h-8 w-12 opacity-90" style={{ ["--r" as string]: "18deg" }} />
-        <span className="bean bottom-[14%] left-[8%] h-7 w-10 blur-[1px]" style={{ ["--r" as string]: "-24deg", animationDelay: "-2s" }} />
-        <span className="bean right-[30%] top-[6%] h-5 w-8 opacity-70 blur-[2px]" style={{ ["--r" as string]: "40deg", animationDelay: "-3s" }} />
       </div>
     </section>
   );
