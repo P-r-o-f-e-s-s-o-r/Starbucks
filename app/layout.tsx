@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Poppins, Syne } from "next/font/google";
+import { Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-syne",
-});
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -16,14 +10,14 @@ const poppins = Poppins({
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800", "900"],
   variable: "--font-montserrat",
 });
 
 export const metadata: Metadata = {
   title: "Starbucks India — What’s Yours?",
   description:
-    "Starbucks India redesign. One Frappuccino, unmatched quality, and a cup that travels with you as you scroll.",
+    "Starbucks India. Where every cup tells a story — Frappuccino coffee delight, unmatched quality, and a cup that’s yours.",
 };
 
 export const viewport: Viewport = {
@@ -39,9 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${syne.variable} ${poppins.variable} ${montserrat.variable} antialiased`}>
-        {children}
-      </body>
+      <body className={`${poppins.variable} ${montserrat.variable} antialiased`}>{children}</body>
     </html>
   );
 }

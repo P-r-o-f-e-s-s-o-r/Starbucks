@@ -8,12 +8,12 @@ export function Branches() {
   const branches = more ? [...FEATURED_BRANCHES, ...MORE_BRANCHES] : FEATURED_BRANCHES;
 
   return (
-    <section id="branches" className="mx-auto grid max-w-[1100px] gap-8 px-4 py-12 md:px-6 lg:grid-cols-[92px_1fr] lg:py-20">
-      <div className="flex items-center justify-center rounded-sm bg-white py-4 lg:py-0">
-        <span className="branches-title font-display text-2xl font-extrabold tracking-[0.18em] text-sb lg:text-[28px]">OUR BRANCHES</span>
+    <section id="branches" className="mx-auto grid max-w-[1100px] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[78px_1fr] lg:py-16">
+      <div className="flex items-center justify-center rounded-sm bg-white py-4 lg:py-8">
+        <span className="branches-title font-display text-2xl font-extrabold tracking-[0.18em] text-sb lg:text-[26px]">OUR BRANCHES</span>
       </div>
       <div>
-        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+        <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
           {branches.map((branch, index) => (
             <BranchCard key={branch.id} branch={branch} seed={index + 1} />
           ))}
@@ -21,7 +21,7 @@ export function Branches() {
         <div className="mt-8 text-center">
           <button
             type="button"
-            className="font-ui text-sm font-semibold tracking-[0.18em] underline decoration-white/50 underline-offset-4"
+            className="font-ui text-sm font-semibold tracking-[0.2em] underline decoration-white/60 underline-offset-[6px]"
             aria-expanded={more}
             onClick={() => setMore((value) => !value)}
           >
@@ -35,19 +35,13 @@ export function Branches() {
 
 function BranchCard({ branch, seed }: { branch: Branch; seed: number }) {
   return (
-    <a
-      href={mapsHref(branch.query)}
-      target="_blank"
-      rel="noreferrer"
-      className="group relative block pb-8"
-    >
-      <div className="overflow-hidden rounded-[22px] bg-[#e4ece7] shadow-[0_14px_34px_rgba(0,0,0,0.22)]">
+    <a href={mapsHref(branch.query)} target="_blank" rel="noreferrer" className="group relative block h-[118px]">
+      <div className="absolute top-0 left-0 h-full w-[58%] overflow-hidden rounded-[18px] bg-[#e7eeea] shadow-[0_12px_28px_rgba(0,0,0,0.22)]">
         <MapThumb seed={seed} />
       </div>
-      <div className="absolute bottom-2 left-8 right-3 rounded-xl bg-sb px-4 py-2.5 text-white shadow-lg transition group-hover:-translate-y-0.5">
-        <p className="font-ui text-sm font-extrabold tracking-[0.14em]">{branch.city}</p>
-        <p className="text-[12px] leading-snug text-white/90">{branch.address}</p>
-        <p className="mt-1 font-ui text-[10px] font-bold tracking-[0.16em] text-gold">DIRECTIONS</p>
+      <div className="absolute top-1/2 right-0 w-[58%] -translate-y-1/2 rounded-xl bg-sb px-4 py-3 text-white shadow-lg transition group-hover:-translate-y-[52%]">
+        <p className="font-ui text-[13px] font-extrabold tracking-[0.14em]">{branch.city}</p>
+        <p className="mt-0.5 text-[12px] leading-snug text-white/90">{branch.address}</p>
       </div>
     </a>
   );
@@ -60,28 +54,18 @@ function MapThumb({ seed }: { seed: number }) {
     return (value % 1000) / 1000;
   };
   return (
-    <svg viewBox="0 0 320 180" className="h-40 w-full" aria-hidden>
-      <rect width="320" height="180" fill="#e7eeea" />
-      <path d={`M0 ${30 + rnd(1) * 40} C 80 ${10 + rnd(2) * 30}, 180 ${70 + rnd(3) * 20}, 320 ${40 + rnd(4) * 30}`} fill="none" stroke="#d5e3ea" strokeWidth="16" />
-      <ellipse cx={70 + rnd(5) * 40} cy={50 + rnd(6) * 30} rx="36" ry="18" fill="#c9ddd2" />
+    <svg viewBox="0 0 220 140" className="h-full w-full" aria-hidden>
+      <rect width="220" height="140" fill="#e6eeea" />
+      <path d={`M0 ${28 + rnd(1) * 16} C 60 ${12 + rnd(2) * 18}, 140 ${48 + rnd(3) * 12}, 220 ${30 + rnd(4) * 16}`} fill="none" stroke="#d5e4ee" strokeWidth="14" />
+      <ellipse cx={48 + rnd(5) * 20} cy={36 + rnd(6) * 10} rx="28" ry="12" fill="#c5ddd4" />
       {Array.from({ length: 6 }, (_, index) => (
-        <path
-          key={`h-${index}`}
-          d={`M0 ${24 + index * 26 + rnd(index) * 8} H 320`}
-          stroke="white"
-          strokeWidth={1.5 + rnd(index + 8) * 2.5}
-        />
+        <path key={`h-${index}`} d={`M0 ${16 + index * 20 + rnd(index) * 6} H 220`} stroke="white" strokeWidth={1.4 + rnd(index + 3)} />
       ))}
       {Array.from({ length: 5 }, (_, index) => (
-        <path
-          key={`v-${index}`}
-          d={`M${30 + index * 60 + rnd(index + 2) * 16} 0 V 180`}
-          stroke="white"
-          strokeWidth={1.4 + rnd(index + 12)}
-        />
+        <path key={`v-${index}`} d={`M${22 + index * 42 + rnd(index + 2) * 8} 0 V 140`} stroke="white" strokeWidth={1.2 + rnd(index + 8)} />
       ))}
-      <path d={`M${150 + rnd(3) * 40} ${70 + rnd(4) * 20} l8 18 h-16z`} fill="#008248" />
-      <circle cx={150 + rnd(3) * 40} cy={68 + rnd(4) * 20} r="4" fill="white" />
+      <path d={`M${120 + rnd(3) * 16} ${58 + rnd(4) * 10} l6 14 h-12z`} fill="#00704A" />
+      <circle cx={120 + rnd(3) * 16} cy={56 + rnd(4) * 10} r="3.2" fill="white" />
     </svg>
   );
 }

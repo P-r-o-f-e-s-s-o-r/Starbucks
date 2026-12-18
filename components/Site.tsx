@@ -13,7 +13,7 @@ import { Quality } from "@/components/Quality";
 import { Ribbon } from "@/components/Ribbon";
 import { Providers, useCart } from "@/lib/state";
 
-const CupLayer = dynamic(() => import("@/components/CupLayer"), { ssr: false });
+const ScrollCup = dynamic(() => import("@/components/ScrollCup"), { ssr: false });
 
 export function Site() {
   return (
@@ -24,6 +24,7 @@ export function Site() {
           <Hero />
           <MenuSection />
           <Quality />
+          <ScrollCup />
         </div>
         <Popular />
         <Branches />
@@ -31,7 +32,6 @@ export function Site() {
         <ContactBand />
         <Footer />
       </main>
-      <CupLayer />
       <CartDrawer />
       <Toast />
     </Providers>
