@@ -11,8 +11,8 @@ export function IcedCup({
     <Image
       src="/iced-cup.png"
       alt=""
-      width={567}
-      height={894}
+      width={426}
+      height={900}
       priority={priority}
       className={`pointer-events-none select-none object-contain ${className}`}
     />

@@ -38,12 +38,13 @@ export function SketchArrow({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 140 90" className={className} fill="none" aria-hidden>
       <path
+        data-draw
         d="M14 62C28 18 62 12 92 28c14 8 24 8 34 2"
         stroke="white"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
-      <path d="M112 16c6 6 14 12 16 16-8 1-14 6-18 12" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
+      <path data-draw d="M112 16c6 6 14 12 16 16-8 1-14 6-18 12" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }

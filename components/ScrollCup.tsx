@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 
-const BASE = 300;
+const BASE_H = 580;
 
 type Point = { x: number; y: number };
 
@@ -50,7 +50,7 @@ export default function ScrollCup() {
         return {
           x: rect.left - jr.left + rect.width / 2,
           y: rect.top - jr.top + rect.height / 2,
-          w: rect.width,
+          h: rect.height,
         };
       };
       const heroBox = box(hero);
@@ -59,7 +59,8 @@ export default function ScrollCup() {
       const leave = 0.4;
       let x = heroBox.x;
       let y = heroBox.y;
-      let scale = heroBox.w / BASE;
+      let scale = heroBox.h / BASE_H;
+      let rotX = 0;
       let rotY = 0;
       let rotZ = -2;
 
@@ -74,8 +75,8 @@ export default function ScrollCup() {
           y: menuRect.bottom - jr.top + 28,
         };
         const end = { x: qualityBox.x, y: qualityBox.y };
-        const heroScale = heroBox.w / BASE;
-        const endScale = qualityBox.w / BASE;
+        const heroScale = heroBox.h / BASE_H;
+        const endScale = qualityBox.h / BASE_H;
         if (t < 0.52) {
           const u = ease(t / 0.52);
           const side = { x: jr.width + 30, y: heroBox.y + (underLeft.y - heroBox.y) * 0.45 };
@@ -83,8 +84,9 @@ export default function ScrollCup() {
           x = point.x;
           y = point.y;
           scale = heroScale * (1 - u) + heroScale * 0.4 * u;
-          rotY = u * 34;
-          rotZ = -2 + u * 10;
+          rotX = Math.sin(u * Math.PI) * 14;
+          rotY = u * 42;
+          rotZ = -2 + u * 12;
         } else {
           const u = ease((t - 0.52) / 0.48);
           const lift = { x: end.x + 40, y: underRight.y + (end.y - underRight.y) * 0.35 };
@@ -92,15 +94,16 @@ export default function ScrollCup() {
           x = point.x;
           y = point.y;
           scale = heroScale * 0.4 * (1 - u) + endScale * u;
-          rotY = 34 * (1 - u);
-          rotZ = 8 * (1 - u);
+          rotX = Math.sin((1 - u) * Math.PI) * -10;
+          rotY = 42 * (1 - u);
+          rotZ = 10 * (1 - u);
         }
       }
 
       el.style.left = `${x}px`;
       el.style.top = `${y}px`;
       el.style.opacity = "1";
-      el.style.transform = `translate(-50%, -50%) perspective(980px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+      el.style.transform = `translate(-50%, -50%) perspective(980px) rotateX(${rotX}deg) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
 
       if (progress > leave && progress < 0.86) {
         for (let step = 0; step < 12; step += 1) {
@@ -157,9 +160,9 @@ export default function ScrollCup() {
   if (!enabled) return null;
 
   return (
-    <div ref={ref} id="scroll-cup" className="pointer-events-none absolute top-0 left-0 z-20 w-[300px] opacity-0 will-change-transform" aria-hidden>
+    <div ref={ref} id="scroll-cup" className="pointer-events-none absolute top-0 left-0 z-20 h-[580px] w-[274px] opacity-0 will-change-transform" aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/iced-cup.png" alt="" className="h-auto w-full select-none drop-shadow-[0_24px_30px_rgba(0,0,0,0.38)]" />
+      <img src="/iced-cup.png" alt="" className="h-full w-full select-none object-contain drop-shadow-[0_26px_34px_rgba(0,0,0,0.42)]" />
     </div>
   );
 }

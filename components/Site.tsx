@@ -7,6 +7,7 @@ import { ContactBand } from "@/components/ContactBand";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { MenuSection } from "@/components/MenuSection";
+import { ScrollProgress } from "@/components/MotionPrimitives";
 import { Navbar } from "@/components/Navbar";
 import { Popular } from "@/components/Popular";
 import { Quality } from "@/components/Quality";
@@ -18,6 +19,7 @@ const ScrollCup = dynamic(() => import("@/components/ScrollCup"), { ssr: false }
 export function Site() {
   return (
     <Providers>
+      <ScrollProgress />
       <Navbar />
       <main>
         <div id="journey" className="relative">
@@ -28,7 +30,7 @@ export function Site() {
         </div>
         <Popular />
         <Branches />
-        <Ribbon />
+        <Ribbon reverse />
         <ContactBand />
         <Footer />
       </main>
@@ -42,7 +44,11 @@ function Toast() {
   const { toast } = useCart();
   if (!toast) return null;
   return (
-    <div className="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-full bg-white px-5 py-3 font-ui text-sm font-semibold text-ink shadow-2xl">
+    <div
+      key={toast}
+      className="toast-in fixed bottom-6 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-full bg-white px-5 py-3 font-ui text-sm font-semibold text-ink shadow-[0_18px_40px_rgba(0,0,0,0.34)] ring-1 ring-sb/15"
+    >
+      <span className="h-2 w-2 rounded-full bg-sb-bright" />
       {toast}
     </div>
   );

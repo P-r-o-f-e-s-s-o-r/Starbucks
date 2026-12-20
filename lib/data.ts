@@ -80,7 +80,7 @@ export const HERO_DRINKS: HeroDrink[] = [
     name: "Frappuccino Coffee Delight",
     kicker: "FRAPPUCCINO COFFEE DELIGHT",
     description:
-      "Indulge in the perfect blend of coffee and ice – the Frappuccino in your cool coffee escape. Elevate your coffee moment with a creamy, icy Frappuccino delight.",
+      "Indulge in the perfect blend of coffee and ice – the Frappuccino is your cool coffee escape. Elevate your coffee moment with a creamy, icy Frappuccino delight.",
     price: 395,
   },
   {
